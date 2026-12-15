@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЭлектроМир Краснодар — Кабель, автоматы, гофра, электрика | п. Колосистый</title>
+<meta name="description" content="Магазин электротоваров ЭлектроМир в Краснодаре (п. Колосистый, пер. Звёздный, 1/7). Кабель ВВГнг, ПВС, гофра, автоматы IEK, УЗО, щитки, клеммы WAGO. Отмотка кабеля в размер, бухты, опт и розница. Ежедневно 08:00–19:00, тел. +7 (938) 425-96-97." />
+<meta name="keywords" content="электротовары Краснодар, кабель ВВГнг Краснодар, магазин электрики Колосистый, автоматы IEK, гофра, щитки, ЭлектроМир, provod-market" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://provod-market.ru/" />
+
+<!-- Иконка сайта (фавиконка во вкладке и в поиске Яндекса) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1E21'/%3E%3Cpath d='M35 10L15 34h14l-2 20 20-24H33l2-20z' fill='%23FFD000'/%3E%3C/svg%3E" />
+
+<!-- Превью при отправке ссылки в WhatsApp / Telegram / соцсети -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ru_RU" />
+<meta property="og:site_name" content="ЭлектроМир" />
+<meta property="og:title" content="ЭлектроМир — Магазин электротоваров в Краснодаре" />
+<meta property="og:description" content="Кабель, гофра, автоматика, щитки и расходники в наличии. п. Колосистый, пер. Звёздный, 1/7. Ежедневно 08:00–19:00. Заказ в WhatsApp и по телефону." />
+<meta property="og:url" content="https://provod-market.ru/" />
+
+<!-- Сюда позже добавим мета-теги подтверждения Яндекс Вебмастера и Google Search Console -->
+
+<!-- Микроразметка магазина для Яндекса и Google -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "ЭлектроМир",
+  "url": "https://provod-market.ru/",
+  "telephone": "+79384259697",
+  "priceRange": "₽",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "RU",
+    "addressRegion": "Краснодарский край",
+    "addressLocality": "Краснодар, п. Колосистый",
+    "streetAddress": "пер. Звёздный, 1/7"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "08:00",
+      "closes": "19:00"
+    }
+  ]
+}
+</script>
+  <!-- Шрифт Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            em: {
+              dark: '#1C1E21',
+              darkSoft: '#2A2D32',
+              yellow: '#FFD000',
+              yellowHover: '#EBC000',
+              bg: '#F4F5F7',
+              muted: '#646A73',
+              border: '#E2E5EA',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Supabase JS SDK v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: toastIn 0.22s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-em-bg text-em-dark font-sans antialiased min-h-screen flex flex-col selection:bg-em-yellow selection:text-em-dark">
+
+  <!-- ==================== ПАНЕЛЬ ВЛАДЕЛЬЦА (ПОКАЗЫВАЕТСЯ ТОЛЬКО ПОСЛЕ ВХОДА) ==================== -->
+  <div id="ownerBar" class="hidden bg-em-dark text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span>Режим владельца</span>
+        <span id="ownerEmailLabel" class="text-gray-400 font-normal hidden sm:inline"></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openProductModal()" class="bg-em-yellow hover:bg-em-yellowHover text-em-dark font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer">
+          + Добавить товар
+        </button>
+        <button onclick="handleLogout()" class="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+          Выйти
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ШАПКА САЙТА ==================== -->
+  <header class="sticky top-0 z-40 bg-white border-b border-em-border shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-3 py-3">
+        <!-- Логотип ЭлектроМир с иконкой молнии -->
+        <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-em-dark text-em-yellow flex items-center justify-center group-hover:scale-105 transition-transform shadow-xs">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13 2L4.09 12.69A1 1 0 004.85 14.3H11l-1 7.7 8.91-10.69a1 1 0 00-.76-1.61H12l1-7.7z"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="text-sm sm:text-base font-extrabold tracking-tight text-em-dark">ЭЛЕКТРОМИР</div>
+            <div class="text-[11px] text-em-muted font-medium hidden sm:block">Кабель • Автоматика • Свет</div>
+          </div>
+        </a>
+
+        <!-- Живой поиск -->
+        <div class="flex-1 max-w-xl relative">
+          <div class="relative flex items-center">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-em-muted absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Поиск: ВВГнг, гофра, автомат 16А, WAGO..."
+              class="w-full bg-em-bg focus:bg-white text-sm text-em-dark placeholder-em-muted pl-10 pr-9 py-2.5 rounded-xl border border-em-border focus:border-em-dark outline-none transition-colors"
+            />
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 text-em-muted hover:text-em-dark p-1 rounded-full cursor-pointer" aria-label="Очистить поиск">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Телефон + Корзина -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a href="tel:+79384259697" class="hidden md:flex items-center gap-2 px-3 py-2 rounded-xl bg-em-bg hover:bg-em-border/60 text-em-dark font-bold text-sm transition-colors">
+            <svg class="w-4 h-4 text-em-dark shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            <span>+7 (938) 425-96-97</span>
+          </a>
+
+          <button onclick="openCart()" class="relative flex items-center gap-2 bg-em-yellow hover:bg-em-yellowHover text-em-dark font-extrabold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl transition-colors cursor-pointer shadow-xs" aria-label="Открыть корзину">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span class="hidden sm:inline">Корзина</span>
+            <span id="cartBadge" class="hidden bg-em-dark text-white text-[11px] font-extrabold min-w-[20px] h-[20px] px-1.5 rounded-full flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Мобильная строка телефона -->
+      <div class="md:hidden pb-2.5 flex items-center justify-between text-xs border-t border-em-border/60 pt-2">
+        <span class="text-em-muted font-medium">Консультация и заказ:</span>
+        <a href="tel:+79384259697" class="font-extrabold text-em-dark flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-em-dark" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          +7 (938) 425-96-97
+        </a>
+      </div>
+    </div>
+
+    <!-- Вкладки категорий -->
+    <div class="bg-em-bg/80 border-t border-em-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2.5"></nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Заголовок раздела -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div>
+        <h1 id="catalogTitle" class="text-xl sm:text-2xl font-extrabold text-em-dark">Все товары</h1>
+        <p id="catalogCount" class="text-xs sm:text-sm text-em-muted mt-0.5">Загрузка каталога...</p>
+      </div>
+      <div class="text-xs text-em-muted font-medium">
+        Отмотка кабеля в размер • Бухты по 100 м • Опт и розница
+      </div>
+    </div>
+
+    <!-- Индикатор загрузки (скелетон) -->
+    <div id="loadingState" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+      <div class="bg-white rounded-2xl border border-em-border p-4 h-80 animate-pulse">
+        <div class="h-40 bg-em-bg rounded-xl mb-4"></div>
+        <div class="h-4 bg-em-bg rounded w-1/3 mb-2"></div>
+        <div class="h-5 bg-em-bg rounded w-3/4 mb-6"></div>
+        <div class="h-10 bg-em-bg rounded-xl mt-auto"></div>
+      </div>
+      <div class="bg-white rounded-2xl border border-em-border p-4 h-80 animate-pulse hidden sm:block">
+        <div class="h-40 bg-em-bg rounded-xl mb-4"></div>
+        <div class="h-4 bg-em-bg rounded w-1/3 mb-2"></div>
+        <div class="h-5 bg-em-bg rounded w-3/4 mb-6"></div>
+        <div class="h-10 bg-em-bg rounded-xl mt-auto"></div>
+      </div>
+      <div class="bg-white rounded-2xl border border-em-border p-4 h-80 animate-pulse hidden lg:block">
+        <div class="h-40 bg-em-bg rounded-xl mb-4"></div>
+        <div class="h-4 bg-em-bg rounded w-1/3 mb-2"></div>
+        <div class="h-5 bg-em-bg rounded w-3/4 mb-6"></div>
+        <div class="h-10 bg-em-bg rounded-xl mt-auto"></div>
+      </div>
+      <div class="bg-white rounded-2xl border border-em-border p-4 h-80 animate-pulse hidden xl:block">
+        <div class="h-40 bg-em-bg rounded-xl mb-4"></div>
+        <div class="h-4 bg-em-bg rounded w-1/3 mb-2"></div>
+        <div class="h-5 bg-em-bg rounded w-3/4 mb-6"></div>
+        <div class="h-10 bg-em-bg rounded-xl mt-auto"></div>
+      </div>
+    </div>
+
+    <!-- Сетка товаров -->
+    <div id="productGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+
+    <!-- Пустое состояние -->
+    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white rounded-2xl border border-em-border">
+      <div class="w-14 h-14 mx-auto bg-em-bg rounded-full flex items-center justify-center mb-3 text-em-muted">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4.09 12.69A1 1 0 004.85 14.3H11l-1 7.7 8.91-10.69a1 1 0 00-.76-1.61H12l1-7.7z"/>
+        </svg>
+      </div>
+      <h2 id="emptyStateTitle" class="text-base sm:text-lg font-bold text-em-dark">Товары не найдены</h2>
+      <p id="emptyStateDesc" class="text-xs sm:text-sm text-em-muted mt-1 max-w-md mx-auto"></p>
+      <div id="emptyStateActions" class="mt-4 flex justify-center gap-2.5"></div>
+    </div>
+  </main>
+
+  <!-- ==================== ФУТЕР ==================== -->
+  <footer class="mt-12 bg-white border-t border-em-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-em-muted">
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-6 rounded-md bg-em-dark text-em-yellow flex items-center justify-center">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M13 2L4.09 12.69A1 1 0 004.85 14.3H11l-1 7.7 8.91-10.69a1 1 0 00-.76-1.61H12l1-7.7z"/>
+          </svg>
+        </span>
+        <span class="font-bold text-em-dark">ЭлектроМир</span>
+        <span>•</span>
+        <a href="tel:+79384259697" class="hover:text-em-dark font-semibold">+7 (938) 425-96-97</a>
+      </div>
+      <div>
+        <button id="footerOwnerLink" onclick="openLoginModal()" class="text-xs text-em-muted/60 hover:text-em-dark transition-colors cursor-pointer">
+          Вход для владельца
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ВЫДВИЖНАЯ КОРЗИНА ==================== -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeCart()" class="absolute inset-0 bg-em-dark/60 backdrop-blur-[2px]"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <!-- Шапка корзины -->
+      <div class="flex items-center justify-between px-5 py-4 bg-em-dark text-white">
+        <div class="flex items-center gap-2">
+          <h2 class="text-base sm:text-lg font-extrabold">Корзина</h2>
+          <span id="cartDrawerCount" class="text-xs font-extrabold bg-em-yellow text-em-dark px-2 py-0.5 rounded-full">0</span>
+        </div>
+        <button onclick="closeCart()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer" aria-label="Закрыть корзину">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Список товаров и блок контактов -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <div id="cartItemsList" class="space-y-3"></div>
+
+        <!-- Пустая корзина -->
+        <div id="cartEmptyState" class="hidden text-center py-8">
+          <div class="w-14 h-14 mx-auto rounded-full bg-em-bg flex items-center justify-center mb-3">
+            <svg class="w-7 h-7 text-em-muted" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+          </div>
+          <p class="font-bold text-em-dark">Корзина пуста</p>
+          <p class="text-xs text-em-muted mt-1">Выберите электротовары в каталоге и нажмите «Купить»</p>
+        </div>
+
+        <!-- Блок контактов владельца -->
+        <div class="rounded-2xl bg-[#FFFDF2] border-2 border-em-yellow p-4 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-md bg-em-dark text-em-yellow flex items-center justify-center">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M13 2L4.09 12.69A1 1 0 004.85 14.3H11l-1 7.7 8.91-10.69a1 1 0 00-.76-1.61H12l1-7.7z"/>
+              </svg>
+            </span>
+            <h3 class="text-sm font-extrabold text-em-dark">ЭлектроМир — Контакты</h3>
+          </div>
+          <div class="flex items-center justify-between text-sm border-t border-em-yellow/40 pt-2.5">
+            <span class="text-em-muted">Телефон:</span>
+            <a href="tel:+79384259697" class="font-extrabold text-em-dark hover:underline">+7 (938) 425-96-97</a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            <a href="tel:+79384259697" class="flex items-center justify-center gap-1.5 bg-em-dark hover:bg-em-darkSoft text-white font-bold text-xs py-2.5 px-3 rounded-xl transition-colors">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+              Позвонить
+            </a>
+            <button onclick="openWhatsAppOrder()" class="flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl transition-colors cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 2C6.506 2 2 6.507 2 12.032c0 1.768.462 3.493 1.339 5.016L2 22l5.084-1.333a9.985 9.985 0 004.947 1.301h.004c5.524 0 10.03-4.506 10.03-10.032C22.065 6.507 17.556 2 12.031 2zm5.845 14.252c-.246.693-1.434 1.326-1.976 1.409-.506.077-1.15.109-1.855-.115-.428-.136-.979-.318-1.686-.623-2.966-1.281-4.904-4.273-5.052-4.471-.148-.198-1.206-1.605-1.206-3.061 0-1.456.763-2.172 1.034-2.468.271-.296.591-.37.788-.37.197 0 .394.002.567.011.182.009.426-.069.667.51.246.592.838 2.048.912 2.196.074.148.123.321.025.518-.099.198-.148.321-.296.494-.148.173-.312.386-.444.518-.148.148-.302.309-.13.605.173.296.768 1.267 1.649 2.052 1.134 1.011 2.09 1.324 2.386 1.472.296.148.469.123.642-.074.173-.198.74-.863.938-1.159.197-.296.394-.247.666-.148.271.099 1.726.814 2.022.962.296.148.493.222.567.346.074.123.074.715-.172 1.408z"/>
+              </svg>
+              Отправить в WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Подвал корзины -->
+      <div id="cartFooter" class="border-t border-em-border p-5 bg-em-bg space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-semibold text-em-muted">Итого:</span>
+          <span id="cartTotalPrice" class="text-2xl font-extrabold text-em-dark">0 ₽</span>
+        </div>
+        <button onclick="copyOrderToClipboard()" class="w-full bg-em-yellow hover:bg-em-yellowHover text-em-dark font-extrabold py-3.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/>
+          </svg>
+          <span>Скопировать заказ</span>
+        </button>
+        <button onclick="clearCart()" class="w-full text-xs font-semibold text-em-muted hover:text-red-600 py-1 transition-colors cursor-pointer">
+          Очистить корзину
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО: ВХОД ВЛАДЕЛЬЦА ==================== -->
+  <div id="loginModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeLoginModal()" class="absolute inset-0 bg-em-dark/60 backdrop-blur-[2px]"></div>
+    <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-em-border bg-em-bg">
+        <h2 class="text-base font-extrabold text-em-dark">Вход для владельца</h2>
+        <button onclick="closeLoginModal()" class="w-8 h-8 rounded-lg bg-white border border-em-border hover:bg-gray-100 flex items-center justify-center cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="loginForm" onsubmit="handleLogin(event)" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-em-dark mb-1.5">Email</label>
+          <input id="loginEmail" type="email" required placeholder="owner@example.com" class="w-full bg-em-bg focus:bg-white border border-em-border focus:border-em-dark rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-em-dark mb-1.5">Пароль</label>
+          <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full bg-em-bg focus:bg-white border border-em-border focus:border-em-dark rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+        </div>
+        <button id="loginSubmitBtn" type="submit" class="w-full bg-em-yellow hover:bg-em-yellowHover text-em-dark font-extrabold py-3 rounded-xl transition-colors cursor-pointer">
+          Войти
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО: ДОБАВИТЬ / ИЗМЕНИТЬ ТОВАР ==================== -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeProductModal()" class="absolute inset-0 bg-em-dark/60 backdrop-blur-[2px]"></div>
+    <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-em-border bg-em-bg">
+        <h2 id="productModalTitle" class="text-base font-extrabold text-em-dark">Добавить товар</h2>
+        <button onclick="closeProductModal()" class="w-8 h-8 rounded-lg bg-white border border-em-border hover:bg-gray-100 flex items-center justify-center cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="productForm" onsubmit="handleSaveProduct(event)" class="overflow-y-auto p-5 space-y-4">
+        <input type="hidden" id="editProductId" value="" />
+
+        <div>
+          <label class="block text-xs font-bold text-em-dark mb-1.5">Название товара *</label>
+          <input
+            id="prodName"
+            type="text"
+            required
+            oninput="onProductNameInput()"
+            placeholder="Например: Кабель ВВГнг-LS 3×2.5, Автомат 16А, Клеммы WAGO"
+            class="w-full bg-em-bg focus:bg-white border border-em-border focus:border-em-dark rounded-xl px-3.5 py-2.5 text-sm outline-none"
+          />
+        </div>
+
+        <!-- Индикатор умного автоопределения -->
+        <div class="rounded-xl bg-[#FFFDF2] border border-em-yellow p-3 flex items-center gap-2 text-xs font-semibold text-em-dark">
+          <span class="w-2 h-2 rounded-full bg-em-dark shrink-0"></span>
+          <span id="autoDetectBadge">Введите название — тип продажи и категория определятся автоматически</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-em-dark mb-1.5">Категория *</label>
+            <select id="prodCategory" class="w-full bg-em-bg border border-em-border rounded-xl px-3 py-2.5 text-sm font-medium outline-none">
+              <option value="Кабель и провод">Кабель и провод</option>
+              <option value="Гофра и кабель-каналы">Гофра и кабель-каналы</option>
+              <option value="Автоматы и щитки">Автоматы и щитки</option>
+              <option value="Розетки и выключатели">Розетки и выключатели</option>
+              <option value="Освещение">Освещение</option>
+              <option value="Крепёж и расходники">Крепёж и расходники</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-em-dark mb-1.5">Тип продажи *</label>
+            <select id="prodType" onchange="onManualTypeChange()" class="w-full bg-em-bg border border-em-border rounded-xl px-3 py-2.5 text-sm font-medium outline-none">
+              <option value="cable">На отрез (м) / Бухта 100 м</option>
+              <option value="pack">Упаковками (уп.)</option>
+              <option value="piece" selected>Поштучно (шт.)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label id="prodPriceLabel" class="block text-xs font-bold text-em-dark mb-1.5">Цена (₽) *</label>
+            <input id="prodPrice" type="number" min="0.01" step="0.01" required placeholder="Например: 85" class="w-full bg-em-bg focus:bg-white border border-em-border focus:border-em-dark rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-em-dark mb-1.5">Единица измерения *</label>
+            <input id="prodUnit" type="text" required value="шт." placeholder="м, уп., шт." class="w-full bg-em-bg focus:bg-white border border-em-border focus:border-em-dark rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+        </div>
+
+        <!-- Фотография: файл или ссылка -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-em-dark">Фотография товара</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-center justify-center gap-2 bg-em-bg hover:bg-em-border/60 border border-dashed border-em-muted/50 rounded-xl px-3 py-2.5 text-xs font-semibold text-em-dark cursor-pointer transition-colors">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+              </svg>
+              <span id="fileUploadText" class="truncate">Загрузить фото</span>
+              <input id="prodImageFile" type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden" />
+            </label>
+            <input id="prodImageUrl" type="url" oninput="onImageUrlInput()" placeholder="Или ссылка https://..." class="w-full bg-em-bg focus:bg-white border border-em-border focus:border-em-dark rounded-xl px-3 py-2.5 text-xs outline-none" />
+          </div>
+          <!-- Предпросмотр фото -->
+          <div id="imagePreviewBox" class="hidden relative w-full h-36 rounded-xl overflow-hidden border border-em-border bg-em-bg">
+            <img id="imagePreviewImg" src="" alt="Предпросмотр" class="w-full h-full object-cover" />
+            <button type="button" onclick="clearProductImage()" class="absolute top-2 right-2 bg-em-dark/80 hover:bg-em-dark text-white text-xs px-2.5 py-1 rounded-lg cursor-pointer">
+              Убрать фото
+            </button>
+          </div>
+        </div>
+
+        <button id="saveProductBtn" type="submit" class="w-full bg-em-yellow hover:bg-em-yellowHover text-em-dark font-extrabold py-3.5 rounded-xl transition-colors cursor-pointer">
+          Сохранить товар
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО: ПОДТВЕРЖДЕНИЕ УДАЛЕНИЯ ==================== -->
+  <div id="deleteModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeDeleteModal()" class="absolute inset-0 bg-em-dark/60 backdrop-blur-[2px]"></div>
+    <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-sm p-5 space-y-4">
+      <h3 class="text-base font-extrabold text-em-dark">Удалить товар?</h3>
+      <p id="deleteModalText" class="text-sm text-em-muted"></p>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button onclick="closeDeleteModal()" class="py-2.5 rounded-xl bg-em-bg hover:bg-em-border text-em-dark font-bold text-sm cursor-pointer">Отмена</button>
+        <button id="confirmDeleteBtn" onclick="confirmDeleteProduct()" class="py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm cursor-pointer">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== УВЕДОМЛЕНИЯ (TOAST) ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== ЛОГИКА ПРИЛОЖЕНИЯ ==================== -->
+  <script>
+    // 1. ПОДКЛЮЧЕНИЕ SUPABASE
+    const SUPABASE_URL = 'https://xibqwpnbtdpuqyclhprs.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_ONVoYv934WWDsRkkD-kc2g_D9DO8BzE';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const OWNER_PHONE_RAW = '79384259697';
+    const FALLBACK_IMG = 'https://placehold.co/600x400/1C1E21/FFD000?text=%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%9C%D0%B8%D1%80';
+
+    const CATEGORIES = [
+      'Все товары',
+      'Кабель и провод',
+      'Гофра и кабель-каналы',
+      'Автоматы и щитки',
+      'Розетки и выключатели',
+      'Освещение',
+      'Крепёж и расходники'
+    ];
+
+    const TYPE_META = {
+      cable: { unit: 'м',   badge: 'Отрез / Бухта 100 м', hint: 'Автовыбор: На отрез (метры) или Бухта 100 м' },
+      pack:  { unit: 'уп.', badge: 'Упаковки',            hint: 'Автовыбор: Расходники и крепёж (упаковками / штуками)' },
+      piece: { unit: 'шт.', badge: 'Поштучно',            hint: 'Автовыбор: Штучный товар' }
+    };
+
+    // 2. СОСТОЯНИЕ
+    let products = [];
+    let cart = [];
+    let currentUser = null;
+    let activeCategory = 'Все товары';
+    let searchQuery = '';
+    let compressedBase64Image = null;
+    let pendingDeleteId = null;
+    const cardConfigs = {};
+
+    // 3. УМНОЕ АВТООПРЕДЕЛЕНИЕ ТИПА И КАТЕГОРИИ ПО НАЗВАНИЮ
+    function autoDetectProduct(name) {
+      const lower = (name || '').toLowerCase();
+
+      // Определение типа продажи
+      const cableWords = ['кабель', 'провод', 'ввг', 'сип', 'пвс', 'шввп', 'пугв', 'пунп', 'гофра', 'труба'];
+      const packWords  = ['клемм', 'wago', 'ваго', 'хомут', 'стяжк', 'клипс', 'дюбель', 'гильз', 'наконечник', 'скоб'];
+
+      let type = 'piece';
+      if (cableWords.some(w => lower.includes(w))) {
+        type = 'cable';
+      } else if (packWords.some(w => lower.includes(w))) {
+        type = 'pack';
+      }
+
+      // Определение категории
+      let category = 'Автоматы и щитки';
+      if (['гофра', 'кабель-канал', 'кабель канал', 'короб', 'труба', 'металлорукав'].some(w => lower.includes(w))) {
+        category = 'Гофра и кабель-каналы';
+      } else if (['кабель', 'провод', 'ввг', 'сип', 'пвс', 'шввп', 'пугв', 'пунп'].some(w => lower.includes(w))) {
+        category = 'Кабель и провод';
+      } else if (['автомат', 'узо', 'дифавтомат', 'щит', 'щиток', 'бокс', 'реле', 'рубильник', 'счетчик', 'счётчик', 'шина'].some(w => lower.includes(w))) {
+        category = 'Автоматы и щитки';
+      } else if (['розетк', 'выключател', 'рамк', 'подрозетник', 'удлинител', 'вилк', 'диммер'].some(w => lower.includes(w))) {
+        category = 'Розетки и выключатели';
+      } else if (['ламп', 'светильник', 'прожектор', 'лент', 'люстр', 'спот', 'датчик движения', 'патрон'].some(w => lower.includes(w))) {
+        category = 'Освещение';
+      } else if (packWords.some(w => lower.includes(w)) || ['изолент', 'термоусад', 'саморез', 'гвозд'].some(w => lower.includes(w))) {
+        category = 'Крепёж и расходники';
+      }
+
+      return { type, category, ...TYPE_META[type] };
+    }
+
+    // 4. АВТОРИЗАЦИЯ ВЛАДЕЛЬЦА (SUPABASE AUTH)
+    async function checkAuthSession() {
+      try {
+        const { data, error } = await sb.auth.getSession();
+        if (error) throw error;
+        setOwnerSession(data.session?.user || null);
+      } catch (err) {
+        console.error('Auth session error:', err);
+      }
+    }
+
+    function setOwnerSession(user) {
+      currentUser = user;
+      const ownerBar = document.getElementById('ownerBar');
+      const footerLink = document.getElementById('footerOwnerLink');
+      const emailLabel = document.getElementById('ownerEmailLabel');
+
+      if (user) {
+        ownerBar.classList.remove('hidden');
+        footerLink.classList.add('hidden');
+        emailLabel.textContent = `(${user.email})`;
+      } else {
+        ownerBar.classList.add('hidden');
+        footerLink.classList.remove('hidden');
+        emailLabel.textContent = '';
+      }
+      renderProducts();
+    }
+
+    function openLoginModal() {
+      document.getElementById('loginModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('loginSubmitBtn');
+
+      btn.disabled = true;
+      btn.textContent = 'Вход...';
+
+      try {
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        setOwnerSession(data.user);
+        document.getElementById('loginForm').reset();
+        closeLoginModal();
+        showToast('Вы вошли в режим владельца');
+      } catch (err) {
+        showToast('Неверный email или пароль', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Войти';
+      }
+    }
+
+    async function handleLogout() {
+      try {
+        await sb.auth.signOut();
+        setOwnerSession(null);
+        showToast('Вы вышли из режима владельца');
+      } catch (err) {
+        showToast('Ошибка при выходе', true);
+      }
+    }
+
+    // 5. ЗАГРУЗКА ТОВАРОВ ИЗ SUPABASE
+    async function fetchProducts() {
+      const loading = document.getElementById('loadingState');
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+
+      loading.classList.remove('hidden');
+      grid.classList.add('hidden');
+      empty.classList.add('hidden');
+
+      try {
+        const { data, error } = await sb
+          .from('products')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) throw error;
+        products = data || [];
+      } catch (err) {
+        console.error('Fetch error:', err);
+        showToast('Не удалось загрузить каталог. Проверьте подключение.', true);
+        products = [];
+      } finally {
+        loading.classList.add('hidden');
+        renderProducts();
+      }
+    }
+
+    // 6. РЕНДЕР КАТЕГОРИЙ И КАРТОЧЕК
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer
+            ${active ? 'bg-em-dark text-white' : 'text-em-dark hover:bg-white'}"
+          >${cat}</button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function getCardConfig(product) {
+      const type = product.type || 'piece';
+      if (!cardConfigs[product.id]) {
+        if (type === 'cable') cardConfigs[product.id] = { mode: 'cut', qty: 10 };
+        else cardConfigs[product.id] = { qty: 1 };
+      }
+      return cardConfigs[product.id];
+    }
+
+    function calculateCardSummary(product, cfg) {
+      const price = Number(product.price) || 0;
+      const type = product.type || 'piece';
+      const unit = product.unit || TYPE_META[type]?.unit || 'шт.';
+
+      if (type === 'cable') {
+        if (cfg.mode === 'coil') {
+          const meters = cfg.qty * 100;
+          return {
+            total: price * meters,
+            subtext: `Бухта 100 м × ${cfg.qty} (${meters} м)`,
+            cartLabel: `Бухта 100 м × ${cfg.qty} шт. (${meters} м)`
+          };
+        }
+        return {
+          total: price * cfg.qty,
+          subtext: `${formatPrice(price)}/м × ${cfg.qty} м`,
+          cartLabel: `На отрез: ${cfg.qty} м`
+        };
+      }
+
+      return {
+        total: price * cfg.qty,
+        subtext: `${formatPrice(price)}/${unit} × ${cfg.qty} ${unit}`,
+        cartLabel: `${cfg.qty} ${unit}`
+      };
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+      const titleEl = document.getElementById('catalogTitle');
+      const countEl = document.getElementById('catalogCount');
+
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === 'Все товары' || p.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q || (p.name || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      titleEl.textContent = searchQuery ? `Поиск: «${searchQuery}»` : activeCategory;
+      countEl.textContent = `Позиций в каталоге: ${filtered.length}`;
+
+      if (filtered.length === 0) {
+        grid.classList.add('hidden');
+        empty.classList.remove('hidden');
+
+        const emptyTitle = document.getElementById('emptyStateTitle');
+        const emptyDesc = document.getElementById('emptyStateDesc');
+        const emptyActions = document.getElementById('emptyStateActions');
+
+        if (products.length === 0) {
+          if (currentUser) {
+            emptyTitle.textContent = 'В каталоге пока нет товаров';
+            emptyDesc.textContent = 'Добавьте первую позицию — она сразу появится на витрине для всех покупателей.';
+            emptyActions.innerHTML = `<button onclick="openProductModal()" class="bg-em-yellow hover:bg-em-yellowHover text-em-dark font-extrabold px-5 py-2.5 rounded-xl text-sm cursor-pointer">+ Добавить первый товар</button>`;
+          } else {
+            emptyTitle.textContent = 'Каталог обновляется';
+            emptyDesc.textContent = 'Для уточнения наличия электротоваров позвоните нам по телефону +7 (938) 425-96-97.';
+            emptyActions.innerHTML = `<a href="tel:+79384259697" class="bg-em-yellow hover:bg-em-yellowHover text-em-dark font-extrabold px-5 py-2.5 rounded-xl text-sm">Позвонить</a>`;
+          }
+        } else {
+          emptyTitle.textContent = 'По вашему запросу ничего не найдено';
+          emptyDesc.textContent = 'Попробуйте изменить поисковый запрос или выберите другую категорию.';
+          emptyActions.innerHTML = `<button onclick="resetFilters()" class="bg-em-bg hover:bg-em-border text-em-dark font-bold px-4 py-2 rounded-xl text-sm cursor-pointer">Показать все товары</button>`;
+        }
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.classList.remove('hidden');
+
+      grid.innerHTML = filtered.map(product => {
+        const type = product.type || 'piece';
+        const meta = TYPE_META[type] || TYPE_META.piece;
+        const cfg = getCardConfig(product);
+        const summary = calculateCardSummary(product, cfg);
+        const imgSrc = product.image || FALLBACK_IMG;
+
+        let controlsHTML = '';
+        if (type === 'cable') {
+          controlsHTML = `
+            <div class="grid grid-cols-2 gap-1 bg-em-bg p-1 rounded-xl text-xs font-semibold">
+              <button onclick="updateCardConfig(${product.id}, {mode: 'cut', qty: 10})" class="py-1.5 rounded-lg transition-colors cursor-pointer ${cfg.mode === 'cut' ? 'bg-white text-em-dark shadow-xs' : 'text-em-muted'}">
+                На отрез (м)
+              </button>
+              <button onclick="updateCardConfig(${product.id}, {mode: 'coil', qty: 1})" class="py-1.5 rounded-lg transition-colors cursor-pointer ${cfg.mode === 'coil' ? 'bg-em-dark text-white' : 'text-em-muted'}">
+                Бухта 100 м
+              </button>
+            </div>
+            ${renderStepper(product.id, cfg.qty, cfg.mode === 'cut' ? 'м' : 'бухт')}
+          `;
+        } else {
+          controlsHTML = renderStepper(product.id, cfg.qty, product.unit || meta.unit);
+        }
+
+        const ownerControls = currentUser ? `
+          <div class="flex items-center gap-1.5 pt-2 border-t border-em-border/70">
+            <button onclick="openProductModal(${product.id})" class="flex-1 text-xs font-bold py-1.5 rounded-lg bg-em-bg hover:bg-em-border text-em-dark transition-colors cursor-pointer">
+              Изменить
+            </button>
+            <button onclick="openDeleteModal(${product.id})" class="flex-1 text-xs font-bold py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 transition-colors cursor-pointer">
+              Удалить
+            </button>
+          </div>
+        ` : '';
+
+        return `
+          <article class="bg-white rounded-2xl border border-em-border hover:border-em-dark/30 hover:shadow-md transition-all overflow-hidden flex flex-col justify-between">
+            <div class="relative h-44 bg-em-bg overflow-hidden">
+              <img
+                src="${imgSrc}"
+                alt="${escapeHtml(product.name)}"
+                onerror="this.onerror=null; this.src='${FALLBACK_IMG}';"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-2.5 left-2.5 text-[11px] font-bold bg-em-dark/85 text-white px-2.5 py-1 rounded-lg">
+                ${meta.badge}
+              </span>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-semibold text-em-muted uppercase tracking-wider">${escapeHtml(product.category)}</div>
+                <h3 class="font-bold text-sm sm:text-base text-em-dark leading-snug mt-0.5">${escapeHtml(product.name)}</h3>
+              </div>
+
+              <div class="space-y-3 pt-2 border-t border-em-border/80">
+                <div>
+                  <div class="text-xl font-extrabold text-em-dark">${formatPrice(summary.total)}</div>
+                  <div class="text-[11px] font-medium text-em-muted">${summary.subtext}</div>
+                </div>
+
+                <div class="space-y-2">${controlsHTML}</div>
+
+                <button
+                  id="buyBtn-${product.id}"
+                  onclick="addToCart(${product.id})"
+                  class="w-full bg-em-yellow hover:bg-em-yellowHover active:scale-[0.98] text-em-dark font-extrabold text-sm py-3 rounded-xl transition-all cursor-pointer"
+                >
+                  Купить
+                </button>
+                ${ownerControls}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderStepper(productId, qty, unit) {
+      return `
+        <div class="flex items-center justify-between bg-em-bg rounded-xl p-1 border border-em-border/70">
+          <button onclick="stepQty(${productId}, -1)" class="w-8 h-8 rounded-lg bg-white hover:bg-gray-100 font-bold text-em-dark flex items-center justify-center cursor-pointer">−</button>
+          <div class="flex items-center gap-1">
+            <input type="number" min="1" value="${qty}" onchange="setExactQty(${productId}, this.value)" class="w-12 text-center bg-transparent font-bold text-sm text-em-dark outline-none" />
+            <span class="text-xs font-semibold text-em-muted">${escapeHtml(unit)}</span>
+          </div>
+          <button onclick="stepQty(${productId}, 1)" class="w-8 h-8 rounded-lg bg-white hover:bg-gray-100 font-bold text-em-dark flex items-center justify-center cursor-pointer">+</button>
+        </div>
+      `;
+    }
+
+    function updateCardConfig(productId, patch) {
+      cardConfigs[productId] = { ...(cardConfigs[productId] || {}), ...patch };
+      renderProducts();
+    }
+
+    function stepQty(productId, delta) {
+      const current = (cardConfigs[productId]?.qty || 1) + delta;
+      cardConfigs[productId] = { ...(cardConfigs[productId] || {}), qty: Math.max(1, current) };
+      renderProducts();
+    }
+
+    function setExactQty(productId, val) {
+      const parsed = Math.max(1, parseInt(val, 10) || 1);
+      cardConfigs[productId] = { ...(cardConfigs[productId] || {}), qty: parsed };
+      renderProducts();
+    }
+
+    // 7. ДОБАВЛЕНИЕ / РЕДАКТИРОВАНИЕ / УДАЛЕНИЕ ТОВАРА (ТОЛЬКО ВЛАДЕЛЕЦ)
+    function openProductModal(productId = null) {
+      if (!currentUser) return;
+
+      const form = document.getElementById('productForm');
+      form.reset();
+      compressedBase64Image = null;
+      document.getElementById('fileUploadText').textContent = 'Загрузить фото';
+      document.getElementById('imagePreviewBox').classList.add('hidden');
+      document.getElementById('editProductId').value = '';
+
+      if (productId) {
+        const prod = products.find(p => p.id === productId);
+        if (!prod) return;
+        const type = TYPE_META[prod.type] ? prod.type : 'piece';
+        document.getElementById('productModalTitle').textContent = 'Изменить товар';
+        document.getElementById('editProductId').value = prod.id;
+        document.getElementById('prodName').value = prod.name;
+        document.getElementById('prodCategory').value = CATEGORIES.includes(prod.category) ? prod.category : 'Автоматы и щитки';
+        document.getElementById('prodPrice').value = prod.price;
+        document.getElementById('prodType').value = type;
+        document.getElementById('prodUnit').value = prod.unit || TYPE_META[type].unit;
+        document.getElementById('autoDetectBadge').textContent = TYPE_META[type].hint;
+        updatePriceLabel(prod.unit || TYPE_META[type].unit);
+
+        if (prod.image) {
+          if (prod.image.startsWith('data:image')) {
+            compressedBase64Image = prod.image;
+          } else {
+            document.getElementById('prodImageUrl').value = prod.image;
+          }
+          showImagePreview(prod.image);
+        }
+      } else {
+        document.getElementById('productModalTitle').textContent = 'Добавить товар';
+        document.getElementById('prodType').value = 'piece';
+        document.getElementById('prodUnit').value = 'шт.';
+        document.getElementById('autoDetectBadge').textContent = 'Введите название — тип продажи и категория определятся автоматически';
+        updatePriceLabel('шт.');
+      }
+
+      document.getElementById('productModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function onProductNameInput() {
+      const name = document.getElementById('prodName').value;
+      const detected = autoDetectProduct(name);
+      document.getElementById('prodType').value = detected.type;
+      document.getElementById('prodCategory').value = detected.category;
+      document.getElementById('prodUnit').value = detected.unit;
+      document.getElementById('autoDetectBadge').textContent = name.trim()
+        ? `${detected.hint} • ${detected.category}`
+        : 'Введите название — тип продажи и категория определятся автоматически';
+      updatePriceLabel(detected.unit);
+    }
+
+    function onManualTypeChange() {
+      const type = document.getElementById('prodType').value;
+      const meta = TYPE_META[type] || TYPE_META.piece;
+      document.getElementById('prodUnit').value = meta.unit;
+      document.getElementById('autoDetectBadge').textContent = meta.hint;
+      updatePriceLabel(meta.unit);
+    }
+
+    function updatePriceLabel(unit) {
+      document.getElementById('prodPriceLabel').textContent = `Цена (₽ за 1 ${unit || 'шт.'}) *`;
+    }
+
+    // Сжатие фото через Canvas (макс. ширина 600px, JPEG 0.75)
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxWidth = 600;
+          let width = img.width;
+          let height = img.height;
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          compressedBase64Image = canvas.toDataURL('image/jpeg', 0.75);
+          document.getElementById('prodImageUrl').value = '';
+          document.getElementById('fileUploadText').textContent = file.name;
+          showImagePreview(compressedBase64Image);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function onImageUrlInput() {
+      const url = document.getElementById('prodImageUrl').value.trim();
+      if (url) {
+        compressedBase64Image = null;
+        document.getElementById('fileUploadText').textContent = 'Загрузить фото';
+        showImagePreview(url);
+      } else {
+        document.getElementById('imagePreviewBox').classList.add('hidden');
+      }
+    }
+
+    function showImagePreview(src) {
+      document.getElementById('imagePreviewImg').src = src;
+      document.getElementById('imagePreviewBox').classList.remove('hidden');
+    }
+
+    function clearProductImage() {
+      compressedBase64Image = null;
+      document.getElementById('prodImageUrl').value = '';
+      document.getElementById('prodImageFile').value = '';
+      document.getElementById('fileUploadText').textContent = 'Загрузить фото';
+      document.getElementById('imagePreviewBox').classList.add('hidden');
+    }
+
+    async function handleSaveProduct(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const editId = document.getElementById('editProductId').value;
+      const name = document.getElementById('prodName').value.trim();
+      const category = document.getElementById('prodCategory').value;
+      const price = parseFloat(document.getElementById('prodPrice').value);
+      const type = document.getElementById('prodType').value;
+      const unit = document.getElementById('prodUnit').value.trim() || TYPE_META[type]?.unit || 'шт.';
+      const imageUrl = document.getElementById('prodImageUrl').value.trim();
+      const image = compressedBase64Image || imageUrl || null;
+
+      if (!name || isNaN(price) || price <= 0) {
+        showToast('Заполните название и корректную цену', true);
+        return;
+      }
+
+      const btn = document.getElementById('saveProductBtn');
+      btn.disabled = true;
+      btn.textContent = 'Сохранение...';
+
+      try {
+        const payload = { name, category, price, unit, type, image };
+        if (editId) {
+          const { error } = await sb.from('products').update(payload).eq('id', Number(editId));
+          if (error) throw error;
+          showToast('Товар обновлён');
+        } else {
+          const { error } = await sb.from('products').insert([payload]);
+          if (error) throw error;
+          showToast('Товар добавлен в каталог');
+        }
+        closeProductModal();
+        await fetchProducts();
+      } catch (err) {
+        console.error('Save error:', err);
+        showToast('Ошибка сохранения. Проверьте права доступа в Supabase.', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Сохранить товар';
+      }
+    }
+
+    function openDeleteModal(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+      pendingDeleteId = productId;
+      document.getElementById('deleteModalText').textContent = `Товар «${prod.name}» будет удалён из каталога без возможности восстановления.`;
+      document.getElementById('deleteModal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      document.getElementById('deleteModal').classList.add('hidden');
+    }
+
+    async function confirmDeleteProduct() {
+      if (!pendingDeleteId || !currentUser) return;
+      const btn = document.getElementById('confirmDeleteBtn');
+      btn.disabled = true;
+      btn.textContent = 'Удаление...';
+
+      try {
+        const { error } = await sb.from('products').delete().eq('id', pendingDeleteId);
+        if (error) throw error;
+        closeDeleteModal();
+        showToast('Товар удалён');
+        await fetchProducts();
+      } catch (err) {
+        console.error('Delete error:', err);
+        showToast('Ошибка при удалении товара', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Удалить';
+      }
+    }
+
+    // 8. КОРЗИНА (LOCALSTORAGE + WHATSAPP + КОПИРОВАНИЕ)
+    function loadCart() {
+      try {
+        const saved = localStorage.getItem('electromir_cart_v1');
+        cart = saved ? JSON.parse(saved) : [];
+      } catch {
+        cart = [];
+      }
+    }
+
+    function saveCart() {
+      localStorage.setItem('electromir_cart_v1', JSON.stringify(cart));
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const cfg = getCardConfig(product);
+      const summary = calculateCardSummary(product, cfg);
+      const configKey = `${product.id}_${summary.cartLabel}`;
+      const existing = cart.find(item => item.configKey === configKey);
+
+      if (existing) {
+        existing.count += 1;
+      } else {
+        cart.push({
+          configKey,
+          productId: product.id,
+          name: product.name,
+          label: summary.cartLabel,
+          unitPrice: summary.total,
+          count: 1
+        });
+      }
+
+      saveCart();
+      updateCartUI();
+
+      const btn = document.getElementById(`buyBtn-${productId}`);
+      if (btn) {
+        btn.textContent = 'В корзине ✓';
+        btn.classList.remove('bg-em-yellow', 'hover:bg-em-yellowHover', 'text-em-dark');
+        btn.classList.add('bg-em-dark', 'text-white');
+        setTimeout(() => {
+          btn.textContent = 'Купить';
+          btn.classList.remove('bg-em-dark', 'text-white');
+          btn.classList.add('bg-em-yellow', 'hover:bg-em-yellowHover', 'text-em-dark');
+        }, 850);
+      }
+      showToast(`Добавлено: ${product.name}`);
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartBadge');
+      const drawerCount = document.getElementById('cartDrawerCount');
+      const list = document.getElementById('cartItemsList');
+      const emptyState = document.getElementById('cartEmptyState');
+      const footer = document.getElementById('cartFooter');
+      const totalEl = document.getElementById('cartTotalPrice');
+
+      const totalItems = cart.reduce((acc, item) => acc + item.count, 0);
+      const totalPrice = cart.reduce((acc, item) => acc + item.unitPrice * item.count, 0);
+
+      badge.textContent = totalItems;
+      badge.classList.toggle('hidden', totalItems === 0);
+      drawerCount.textContent = totalItems;
+      totalEl.textContent = formatPrice(totalPrice);
+
+      if (cart.length === 0) {
+        list.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        footer.classList.add('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        footer.classList.remove('hidden');
+
+        list.innerHTML = cart.map((item, idx) => `
+          <div class="bg-em-bg border border-em-border rounded-xl p-3.5 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold text-sm text-em-dark leading-snug">${escapeHtml(item.name)}</div>
+                <div class="text-xs text-em-muted mt-0.5">${escapeHtml(item.label)}</div>
+              </div>
+              <button onclick="removeCartItem(${idx})" class="text-em-muted hover:text-red-600 p-1 cursor-pointer" title="Удалить">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+              </button>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <div class="flex items-center gap-2 bg-white border border-em-border rounded-lg px-1.5 py-0.5">
+                <button onclick="changeCartItemCount(${idx}, -1)" class="w-6 h-6 font-bold text-em-dark cursor-pointer">−</button>
+                <span class="text-xs font-bold min-w-[20px] text-center">${item.count}</span>
+                <button onclick="changeCartItemCount(${idx}, 1)" class="w-6 h-6 font-bold text-em-dark cursor-pointer">+</button>
+              </div>
+              <div class="font-extrabold text-sm text-em-dark">${formatPrice(item.unitPrice * item.count)}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function changeCartItemCount(idx, delta) {
+      if (!cart[idx]) return;
+      cart[idx].count += delta;
+      if (cart[idx].count <= 0) cart.splice(idx, 1);
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      saveCart();
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      updateCartUI();
+      showToast('Корзина очищена');
+    }
+
+    function openCart() {
+      document.getElementById('cartOverlay').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      document.getElementById('cartOverlay').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function buildOrderText() {
+      if (cart.length === 0) return 'Здравствуйте! Хочу уточнить наличие электротоваров в магазине «ЭлектроМир».';
+      const total = cart.reduce((acc, item) => acc + item.unitPrice * item.count, 0);
+      let text = 'Заказ — ЭлектроМир:\n\n';
+      cart.forEach((item, i) => {
+        const mult = item.count > 1 ? ` (×${item.count})` : '';
+        text += `${i + 1}. ${item.name} — ${item.label}${mult} = ${formatPrice(item.unitPrice * item.count)}\n`;
+      });
+      text += `\nИтого: ${formatPrice(total)}`;
+      return text;
+    }
+
+    function openWhatsAppOrder() {
+      const text = encodeURIComponent(buildOrderText());
+      window.open(`https://wa.me/${OWNER_PHONE_RAW}?text=${text}`, '_blank');
+    }
+
+    function copyOrderToClipboard() {
+      if (cart.length === 0) return;
+      const text = buildOrderText();
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Заказ скопирован в буфер обмена');
+      } catch {
+        showToast('Не удалось скопировать заказ', true);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // 9. ПОИСК И УТИЛИТЫ
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderProducts();
+    });
+
+    function clearSearch() {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = 'Все товары';
+      clearSearch();
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function formatPrice(num) {
+      return Math.round(Number(num) || 0).toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message, isError = false) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast-anim pointer-events-auto text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 max-w-xs sm:max-w-sm border ${
+        isError ? 'bg-red-700 text-white border-red-500' : 'bg-em-dark text-white border-white/10'
+      }`;
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full ${isError ? 'bg-white' : 'bg-em-yellow'} shrink-0"></span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.2s';
+        setTimeout(() => toast.remove(), 200);
+      }, 2800);
+    }
+
+    // 10. ИНИЦИАЛИЗАЦИЯ
+    window.addEventListener('DOMContentLoaded', async () => {
+      loadCart();
+      renderCategoryTabs();
+      updateCartUI();
+      await checkAuthSession();
+      await fetchProducts();
+    });
+  </script>
+</body>
+</html>
