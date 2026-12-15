@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://provod-market.ru/sitemap.xml
